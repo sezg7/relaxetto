@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relaxetto — Odaklan, sonra nefes al</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121a27;
+      --bg2: #172132;
+      --line: rgba(226, 230, 238, .09);
+      --line2: rgba(226, 230, 238, .16);
+      --text: #e6e9f0;
+      --soft: #b3bccb;
+      --muted: #848ea1;
+      --sage: #a9cbbd;
+      --lav: #c4bbe3;
+      --blue: #a7c3dd;
+      --sand: #e4d3b9;
+      --rose: #e3c3c9;
+      --display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    button, input, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; border-radius: 8px; }
+    [hidden] { display: none !important; }
+
+    /* Rail */
+    .rail {
+      display: flex;
+      flex-direction: column;
+      padding: 34px 22px 28px;
+      border-right: 1px solid var(--line);
+      background: #141d2c;
+    }
+    .brand {
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--soft);
+      padding: 0 12px;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 6px 12px 0;
+    }
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 40px;
+    }
+    .nav button {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      transition: background .3s, color .3s;
+      white-space: nowrap;
+    }
+    .nav button i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c);
+      opacity: .55;
+      flex: none;
+      transition: opacity .3s;
+    }
+    .nav button:hover { color: var(--text); background: rgba(226, 230, 238, .04); }
+    .nav button[aria-current="page"] { color: var(--text); background: rgba(226, 230, 238, .07); }
+    .nav button[aria-current="page"] i { opacity: 1; }
+    .rail-foot {
+      margin-top: auto;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 0 12px;
+      line-height: 1.7;
+    }
+
+    /* Stage */
+    .stage { position: relative; overflow: hidden; }
+    .view {
+      position: absolute;
+      inset: 0;
+      padding: 64px 72px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .view.on { display: flex; animation: in .7s ease both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .inner {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      margin: auto;
+    }
+    .inner.stack {
+      grid-template-columns: 1fr;
+      max-width: 880px;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    h1, h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      letter-spacing: -.01em;
+      line-height: 1.25;
+    }
+    h1 { font-size: 40px; margin-top: 16px; max-width: 14ch; }
+    h2 { font-size: 30px; margin-top: 14px; }
+    h3 { font-family: var(--display); font-weight: 600; font-size: 18px; }
+    .lead { color: var(--soft); margin-top: 16px; max-width: 44ch; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background .3s, border-color .3s, opacity .3s;
+    }
+    .btn:hover:not(:disabled) { border-color: rgba(226, 230, 238, .3); }
+    .btn.primary { background: var(--sage); border-color: var(--sage); color: #15292a; font-weight: 600; }
+    .btn.primary:hover:not(:disabled) { background: #bfdccf; border-color: #bfdccf; }
+    .btn.ghost { border-color: transparent; color: var(--muted); }
+    .btn.ghost:hover:not(:disabled) { color: var(--text); }
+    .btn:disabled { opacity: .4; cursor: default; }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      transition: all .3s;
+    }
+    .chip:hover { color: var(--soft); border-color: var(--line2); }
+    .chip.sel { color: var(--text); border-color: var(--lav); background: rgba(196, 187, 227, .08); }
+
+    .card {
+      background: rgba(226, 230, 238, .03);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+    }
+
+    /* Home */
+    .home { grid-template-columns: 1.05fr .95fr; gap: 48px; }
+    .scene {
+      position: relative;
+      height: min(68vh, 560px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .scene svg { width: 100%; height: 100%; display: block; }
+    .fact {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      max-width: 46ch;
+    }
+    .fact-tag {
+      font-size: 12px;
+      color: #17202c;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .fact p { color: var(--soft); margin-top: 10px; font-size: 15px; }
+    .fact .more { margin-top: 12px; font-size: 14px; color: var(--sage); }
+    .fact .more:hover { color: var(--text); }
+    .picks { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+    .pick {
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line2);
+      color: var(--text);
+      transition: border-color .3s;
+    }
+    .pick:hover { border-color: var(--sage); }
+
+    /* Breathing */
+    .ring-wrap {
+      position: relative;
+      width: min(56vh, 440px);
+      height: min(56vh, 440px);
+      display: grid;
+      place-items: center;
+      justify-self: center;
+    }
+    .ring-wrap::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--line2); }
+    .ring-wrap::after { content: ""; position: absolute; inset: 12%; border-radius: 50%; border: 1px dashed var(--line); }
+    .orb {
+      width: 50%;
+      height: 50%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #ece6fb 0%, var(--lav) 42%, rgba(196, 187, 227, .55) 72%, rgba(196, 187, 227, 0) 100%);
+      transform: scale(.55);
+      transition: transform 4s ease-in-out;
+      box-shadow: 0 0 90px rgba(196, 187, 227, .22);
+    }
+    .phase { font-family: var(--display); font-size: 22px; font-weight: 600; margin-top: 28px; }
+    .count { font-size: 14px; color: var(--muted); min-height: 22px; margin-top: 6px; }
+    .ctrl-col { display: flex; flex-direction: column; gap: 22px; }
+
+    /* Mindfulness */
+    .mind { grid-template-columns: 340px 1fr; gap: 40px; align-items: stretch; max-width: 1040px; }
+    .ex-list { display: flex; flex-direction: column; gap: 10px; }
+    .ex {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      transition: border-color .3s, background .3s;
+    }
+    .ex:hover { border-color: var(--line2); }
+    .ex.on { border-color: var(--sage); background: rgba(169, 203, 189, .06); }
+    .ex .len { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+    .ex h3 { margin-top: 4px; font-size: 16px; }
+    .ex p { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .step-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 400px; padding: 44px; }
+    .step-no { font-size: 13px; color: var(--muted); }
+    .step-text { font-family: var(--display); font-size: 26px; line-height: 1.45; font-weight: 500; margin-top: 18px; max-width: 26ch; }
+    .step-note {
+      width: 100%;
+      margin-top: 22px;
+      background: rgba(226, 230, 238, .04);
+      border: 1px solid var(--line2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      resize: none;
+      min-height: 72px;
+    }
+    .step-note:focus { outline: none; border-color: var(--lav); }
+    .dots { display: flex; gap: 7px; margin-top: 28px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line2); transition: background .4s; }
+    .dots i.on { background: var(--sage); }
+    .step-ctrl { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; gap: 12px; }
+    .save-feedback { font-size: 13px; color: var(--sage); min-height: 20px; margin-top: 8px; }
+
+    /* Attention */
+    .focus-box {
+      position: relative;
+      height: min(58vh, 480px);
+      border-radius: 28px;
+      background: radial-gradient(ellipse at center, rgba(167, 195, 221, .07), rgba(167, 195, 221, 0) 70%);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .focus-dot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 14px rgba(167, 195, 221, .07), 0 0 60px rgba(167, 195, 221, .35);
+    }
+    .focus-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px;
+      border-radius: 50%;
+      background: var(--line2);
+    }
+    .deep-ring {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 1px solid var(--line2);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--soft);
+      font-size: 14px;
+    }
+    .time-big {
+      font-family: var(--display);
+      font-size: 56px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 20px;
+      letter-spacing: .02em;
+    }
+
+    /* Kültürlenme */
+    .kultur-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kultur-card {
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .kultur-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .kultur-title {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .kultur-body {
+      color: var(--soft);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 68ch;
+    }
+    .kultur-quote {
+      border-left: 2px solid var(--sand);
+      padding-left: 16px;
+      color: var(--text);
+      font-style: italic;
+      font-size: 15px;
+    }
+    .kultur-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Screen Break + Sound */
+    .timer {
+      font-family: var(--display);
+      font-size: 104px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1;
+      margin-top: 18px;
+    }
+    .tips { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 8px; max-width: 440px; }
+    .tips li { font-size: 14px; color: var(--soft); padding-left: 16px; position: relative; }
+    .tips li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .7em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+    .urge-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(227, 195, 201, .05);
+      border: 1px solid rgba(227, 195, 201, .2);
+      font-size: 14px;
+      color: var(--soft);
+      max-width: 440px;
+    }
+    .channels { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 20px; }
+    .ch {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 16px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(226, 230, 238, .03);
+      border: 1px solid var(--line);
+      --c: var(--blue);
+    }
+    .ch .name { font-weight: 500; }
+    .ch .sub { font-size: 13px; color: var(--muted); }
+    .ch input[type=range] {
+      grid-column: 1/-1;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(to right, var(--c) var(--v, 50%), rgba(226, 230, 238, .12) var(--v, 50%));
+      cursor: pointer;
+    }
+    .ch input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #eef1f6;
+      border: 0;
+    }
+    .ch input[type=range]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #eef1f6;
+      border: 0;
+    }
+    .toggle {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(226, 230, 238, .14);
+      position: relative;
+      transition: background .4s;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #b9c1cf;
+      transition: transform .4s;
+    }
+    .toggle.on { background: var(--c); }
+    .toggle.on::after { transform: translateX(20px); background: #fff; }
+
+    /* Habits */
+    .habits { width: 100%; max-width: 880px; display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+    .hab {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(226, 230, 238, .025);
+    }
+    .hab-name { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .hab-del { font-size: 12px; color: var(--muted); padding: 2px 7px; border-radius: 6px; }
+    .hab-del:hover { color: var(--rose); }
+    .hab-desc { font-size: 13px; color: var(--muted); }
+    .days { display: grid; grid-template-columns: repeat(7, 44px); gap: 8px; }
+    .day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+      transition: all .3s;
+    }
+    .day b { font-weight: 500; font-size: 13px; color: var(--soft); }
+    .day.done { background: rgba(169, 203, 189, .16); border-color: rgba(169, 203, 189, .4); color: var(--sage); }
+    .day.today { border-color: var(--lav); }
+    .day:disabled { opacity: .35; cursor: default; }
+    .habit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      width: 100%;
+      max-width: 880px;
+      margin-top: 22px;
+    }
+    .habit-head .muted { color: var(--soft); }
+    .habit-add {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 880px;
+      margin-top: 14px;
+    }
+    .habit-add input {
+      flex: 1;
+      background: rgba(226, 230, 238, .04);
+      border: 1px solid var(--line2);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+    .habit-add input:focus { outline: none; border-color: var(--sage); }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      body { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      .rail {
+        order: 2;
+        flex-direction: row;
+        align-items: center;
+        padding: 8px 10px;
+        border-right: 0;
+        border-top: 1px solid var(--line);
+        overflow-x: auto;
+      }
+      .brand, .brand-sub, .rail-foot { display: none; }
+      .nav {
+        flex-direction: row;
+        margin-top: 0;
+        gap: 4px;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav button {
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 10px;
+        font-size: 11px;
+        text-align: center;
+        flex: 1 0 auto;
+      }
+      .nav button i { display: none; }
+      .view { padding: 36px 22px; align-items: flex-start; }
+      .inner, .inner.home, .mind { grid-template-columns: 1fr; gap: 28px; }
+      h1 { font-size: 30px; }
+      .scene { height: 220px; }
+      .ring-wrap { width: min(60vw, 300px); height: min(60vw, 300px); }
+      .step-card { min-height: 0; padding: 28px; }
+      .step-text { font-size: 21px; }
+      .timer { font-size: 72px; }
+      .kultur-card { padding: 26px; }
+      .kultur-title { font-size: 22px; }
+      .hab { grid-template-columns: 1fr; }
+      .days { grid-template-columns: repeat(7, 1fr); }
+      .days .day { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand">Relaxetto</div>
+    <div class="brand-sub">Odaklan, sonra nefes al</div>
+    <nav class="nav" id="nav">
+      <button data-view="home" style="--c:var(--sand)"><i></i>Bugün</button>
+      <button data-view="nefes" style="--c:var(--lav)"><i></i>Nefes</button>
+      <button data-view="farkindalik" style="--c:var(--sage)"><i></i>Farkındalık</button>
+      <button data-view="dikkat" style="--c:var(--blue)"><i></i>Dikkat</button>
+      <button data-view="kultur" style="--c:var(--sand)"><i></i>Kültürlenme</button>
+      <button data-view="ekran" style="--c:var(--rose)"><i></i>Ekran molası</button>
+      <button data-view="alisk" style="--c:var(--sage)"><i></i>Alışkanlıklar</button>
+    </nav>
+    <div class="rail-foot">
+      Bir seferde tek şey.<br>
+      Gerisi bekleyebilir.
+    </div>
+  </aside>
+
+  <main class="stage">
+    <!-- HOME -->
+    <section class="view" data-v="home">
+      <div class="inner home">
+        <div>
+          <div class="eyebrow" id="today"></div>
+          <h1 id="greet">Bir nefes al, şimdi burada ol.</h1>
+          <p class="lead">Tek bir şeye odaklan. Kısa bir egzersiz ya da sakin bir kültür okuması seç, gerisini bir kenara bırak.</p>
+          <div class="picks">
+            <button class="pick" data-go="nefes">2 dk nefes</button>
+            <button class="pick" data-go="dikkat">1 dk dikkat</button>
+            <button class="pick" data-go="kultur">Kültürlenme</button>
+            <button class="pick" data-go="ekran">Ekran molası</button>
+          </div>
+          <div class="fact">
+            <span class="fact-tag" id="tag"></span>
+            <p id="factText"></p>
+            <button class="more" id="nextFact">Başka bir bilgi →</button>
+          </div>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1b2638" />
+                <stop offset=".55" stop-color="#2a3a4f" />
+                <stop offset="1" stop-color="#3b4d58" />
+              </linearGradient>
+              <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#f1e2c8" stop-opacity=".55" />
+                <stop offset="1" stop-color="#f1e2c8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="600" height="720" fill="url(#sky)" />
+            <circle cx="330" cy="420" r="230" fill="url(#sun)" />
+            <circle cx="330" cy="420" r="62" fill="#efe0c6" opacity=".85" />
+            <g fill="#e6eef0" opacity=".5">
+              <circle cx="90" cy="110" r="1.6" />
+              <circle cx="170" cy="60" r="1.2" />
+              <circle cx="460" cy="90" r="1.5" />
+              <circle cx="520" cy="200" r="1.1" />
+              <circle cx="60" cy="260" r="1.2" />
+              <circle cx="410" cy="170" r="1" />
+            </g>
+            <path d="M0 500 Q150 440 300 485 T600 470 L600 720 L0 720Z" fill="#324656" opacity=".75" />
+            <path d="M0 560 Q180 500 340 548 T600 530 L600 720 L0 720Z" fill="#2c3f4f" opacity=".9" />
+            <path d="M0 620 Q200 575 380 610 T600 600 L600 720 L0 720Z" fill="#243544" />
+            <path d="M0 668 Q260 640 600 662 L600 720 L0 720Z" fill="#1d2b39" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREATHING -->
+    <section class="view" data-v="nefes">
+      <div class="inner">
+        <div>
+          <div class="eyebrow">Nefes egzersizi</div>
+          <h2>Halka genişledikçe al,<br>küçüldükçe ver.</h2>
+          <p class="lead">Gözlerini istersen kapat. Ritmi takip etmek için bir ses ya da başka bir şey düşünmene gerek yok.</p>
+          <div class="row" style="margin-top:30px" id="patterns"></div>
+          <div class="row" style="margin-top:22px">
+            <button class="btn primary" id="breathBtn">Başlat</button>
+          </div>
+        </div>
+        <div class="ctrl-col" style="align-items:center">
+          <div class="ring-wrap">
+            <div class="orb" id="orb"></div>
+          </div>
+          <div style="text-align:center">
+            <div class="phase" id="phase">Hazır olduğunda başla</div>
+            <div class="count" id="count"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINDFULNESS -->
+    <section class="view" data-v="farkindalik">
+      <div class="inner mind">
+        <div class="ex-list" id="exList"></div>
+        <article class="card step-card" id="stepCard"></article>
+      </div>
+    </section>
+
+    <!-- ATTENTION -->
+    <section class="view" data-v="dikkat">
+      <div class="inner">
+        <div>
+          <div class="eyebrow" id="focusEyebrow">Dikkat egzersizi · 1 dakika</div>
+          <h2 id="focusTitle">Noktayı yavaşça takip et</h2>
+          <p class="lead" id="focusDesc">Mavi nokta süzülüyor. Gözün onu takip etsin. Dikkatin başka yere kayarsa, sessizce geri getir. Bu da egzersizin bir parçası.</p>
+          <div class="row" style="margin-top:22px" id="focusModes">
+            <button class="chip sel" data-fmode="track">Görsel takip (1 dk)</button>
+            <button class="chip" data-fmode="deep15">Derin odak (15 dk)</button>
+            <button class="chip" data-fmode="deep25">Pomodoro (25 dk)</button>
+          </div>
+          <div class="time-big" id="focusTime">01:00</div>
+          <div class="row" style="margin-top:22px">
+            <button class="btn primary" id="focusBtn">Başlat</button>
+            <button class="btn ghost" id="focusReset">Sıfırla</button>
+          </div>
+          <p class="muted" id="focusStatus" style="margin-top:12px"></p>
+        </div>
+        <div class="focus-box" id="focusBox">
+          <span class="focus-center" id="focusCenter"></span>
+          <div class="focus-dot" id="focusDot"></div>
+          <div class="deep-ring" id="deepRing" hidden>Tek bir işe veya kitaba odaklan.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KÜLTÜRLENME -->
+    <section class="view" data-v="kultur">
+      <div class="inner stack">
+        <div class="kultur-head">
+          <div>
+            <div class="eyebrow">Kültürlenme · Akışsız okuma</div>
+            <h2>Günün küçük derinliği</h2>
+          </div>
+          <div class="row" id="kulturCats"></div>
+        </div>
+
+        <article class="card kultur-card">
+          <div class="kultur-meta">
+            <span class="fact-tag" id="kulturTag" style="background:var(--sand)"></span>
+            <span class="muted" id="kulturMeta"></span>
+          </div>
+          <h3 class="kultur-title" id="kulturTitle"></h3>
+          <p class="kultur-body" id="kulturBody"></p>
+          <blockquote class="kultur-quote" id="kulturQuote"></blockquote>
+
+          <div>
+            <label for="kulturNote" class="eyebrow" style="display:block;margin-bottom:8px">Kendi notun (isteğe bağlı)</label>
+            <textarea class="step-note" id="kulturNote" style="margin-top:0" placeholder="Bu okuma sende ne uyandırdı?"></textarea>
+            <div class="save-feedback" id="kulturSaveMsg"></div>
+          </div>
+
+          <div class="kultur-foot">
+            <div class="row">
+              <button class="btn ghost" id="kulturPrev">← Önceki</button>
+              <button class="btn ghost" id="kulturNext">Sonraki →</button>
+            </div>
+            <button class="btn primary" id="kulturReadBtn">Okudum</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN BREAK + SOUND -->
+    <section class="view" data-v="ekran">
+      <div class="inner">
+        <div>
+          <div class="eyebrow">Ekran molası</div>
+          <div class="timer" id="timer">05:00</div>
+          <div class="muted" id="timerMsg" style="margin-top:12px;min-height:22px">Telefonu bir kenara bırak, başlamak için seç.</div>
+          <div class="row" style="margin-top:22px" id="durs"></div>
+          <div class="row" style="margin-top:20px">
+            <button class="btn primary" id="tStart">Başlat</button>
+            <button class="btn ghost" id="tReset">Sıfırla</button>
+            <button class="btn ghost" id="urgeBtn" style="color:var(--rose)">Kaydırma isteği geldi</button>
+          </div>
+          <div class="urge-box" id="urgeBox" hidden></div>
+          <ul class="tips">
+            <li>Telefonu başka bir odaya koy.</li>
+            <li>Sosyal medya bildirimlerini bir sonraki molaya kadar kapat.</li>
+            <li>Pencereden uzağa bak ya da bir bardak su iç.</li>
+          </ul>
+          <div style="margin-top:24px;max-width:440px">
+            <div class="eyebrow">Bugünkü ekran niyetin</div>
+            <textarea class="step-note" id="niyet" style="margin-top:10px" placeholder="Bugün ekranı nasıl kullanmak istersin? Bir cümle yaz."></textarea>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;align-items:flex-start">
+          <div class="eyebrow">Arka plan sesleri</div>
+          <h3 style="margin-top:12px;font-size:20px">Sesi aç, zihni yumuşat</h3>
+          <p class="muted" style="margin-top:6px">Sesler tarayıcında üretilir. Açıp kapatabilir, seviyesini ayarlayabilirsin.</p>
+          <div class="channels" id="channels"></div>
+          <p class="muted" id="mixInfo" style="margin-top:18px">Hiçbir ses açık değil</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section class="view" data-v="alisk">
+      <div class="inner stack" style="align-items:center">
+        <div style="text-align:center">
+          <div class="eyebrow">Sağlıklı alışkanlıklar</div>
+          <h2>Bu haftanın küçük adımları</h2>
+        </div>
+        <div class="habit-head">
+          <span class="muted" id="habitProgress"></span>
+          <span class="muted">Her gün tek tıkla işaretle</span>
+        </div>
+        <div class="habits" id="habits"></div>
+        <form class="habit-add" id="habitForm">
+          <input type="text" id="habitInput" maxlength="48" placeholder="Yeni bir rutin ekle (ör. 20 dk kitap oku)">
+          <button type="submit" class="btn primary">Ekle</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+  const store = {
+    get(k, f) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? f; } catch (e) { return f; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  const now = new Date();
+  const todayIso = iso(now);
+
+  /* ---------- Navigation ---------- */
+  function show(name) {
+    $$('.view').forEach(v => v.classList.toggle('on', v.dataset.v === name));
+    $$('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.view === name ? 'page' : 'false'));
+    if (name !== 'nefes') stopBreath();
+    if (name !== 'dikkat' && fMode === 'track') stopFocus(false);
+    if (name === 'alisk') renderHabits();
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  $$('#nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+
+  /* ---------- Home ---------- */
+  $('#today').textContent = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const h = now.getHours();
+  $('#greet').textContent = h < 12 ? 'Günaydın. Bir nefes al, şimdi burada ol.' : h < 18 ? 'Merhaba. Bir nefes al, şimdi burada ol.' : 'İyi akşamlar. Bir nefes al, günü yumuşak bitir.';
+
+  const facts = [
+    { tag: 'Odak', c: 'var(--blue)', x: '20-20-20 kuralı: Ekrana her 20 dakikada bir bak ve yaklaşık 6 metre ötesindeki bir noktaya 20 saniye odaklan.' },
+    { tag: 'Sosyal Medya', c: 'var(--rose)', x: 'Bildirimleri kapatmak, gün içinde telefonu gereksiz kontrol etme sıklığını yarıdan fazla azaltabilir.' },
+    { tag: 'Zihin', c: 'var(--sage)', x: 'Aklındaki işleri bir kâğıda yazmak, zihnin onları sürekli hatırlatma ihtiyacını azaltabilir.' },
+    { tag: 'Molalar', c: 'var(--sand)', x: 'Kısa bir mola, dikkatini yeniden doldurur. Ara vermek işi bırakmak değil, toparlanmanın bir yolu.' },
+    { tag: 'Nefes', c: 'var(--lav)', x: 'Nefes verişini biraz uzattığında vücut sakinleşmeye yardımcı olabilir. Dört sayarak al, altı sayarak ver.' }
+  ];
+  let fi = 0;
+  function showFact(i) {
+    const f = facts[i];
+    $('#tag').textContent = f.tag;
+    $('#tag').style.background = f.c;
+    $('#factText').textContent = f.x;
+  }
+  $('#nextFact').addEventListener('click', () => { fi = (fi + 1) % facts.length; showFact(fi); });
+  showFact(0);
+
+  /* ---------- Breathing ---------- */
+  const patterns = [
+    { name: '4 · 4 · 6', steps: [['Nefes al', 4, 'in'], ['Tut', 4, 'hold'], ['Nefes ver', 6, 'out']] },
+    { name: '4 · 7 · 8', steps: [['Nefes al', 4, 'in'], ['Tut', 7, 'hold'], ['Nefes ver', 8, 'out']] },
+    { name: 'Kutu · 4', steps: [['Nefes al', 4, 'in'], ['Tut', 4, 'hold'], ['Nefes ver', 4, 'out'], ['Tut', 4, 'hold']] }
+  ];
+  let pi = 0, running = false, si = 0, left = 0, bIv = null;
+  const orb = $('#orb'), phase = $('#phase'), count = $('#count'), bBtn = $('#breathBtn'), pWrap = $('#patterns');
+
+  patterns.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (i === 0 ? ' sel' : '');
+    b.textContent = p.name;
+    b.addEventListener('click', () => {
+      if (running) return;
+      pi = i;
+      $$('#patterns .chip').forEach((x, k) => x.classList.toggle('sel', k === i));
+    });
+    pWrap.appendChild(b);
+  });
+
+  function runStep() {
+    const [label, secs, kind] = patterns[pi].steps[si];
+    phase.textContent = label;
+    orb.style.transitionDuration = secs + 's';
+    if (kind === 'in') orb.style.transform = 'scale(1)';
+    if (kind === 'out') orb.style.transform = 'scale(.55)';
+    left = secs;
+    count.textContent = left + ' saniye';
+    clearInterval(bIv);
+    bIv = setInterval(() => {
+      left--;
+      if (left > 0) { count.textContent = left + ' saniye'; return; }
+      clearInterval(bIv);
+      si = (si + 1) % patterns[pi].steps.length;
+      runStep();
+    }, 1000);
+  }
+
+  function stopBreath() {
+    if (!running && bBtn.textContent === 'Başlat') return;
+    running = false;
+    clearInterval(bIv);
+    orb.style.transitionDuration = '2.5s';
+    orb.style.transform = 'scale(.55)';
+    phase.textContent = 'Hazır olduğunda başla';
+    count.textContent = '';
+    bBtn.textContent = 'Başlat';
+    bBtn.classList.add('primary');
+  }
+
+  bBtn.addEventListener('click', () => {
+    if (running) { stopBreath(); return; }
+    running = true; si = 0;
+    bBtn.textContent = 'Durdur';
+    bBtn.classList.remove('primary');
+    runStep();
+  });
+
+  /* ---------- Mindfulness ---------- */
+  const exercises = [
+    {
+      t: 'Üç nefes', len: '1 dakika', d: 'Hızlı bir sıfırlama, her yerde yapılabilir.',
+      steps: [
+        'Bir nefes al ve havanın burnundan girişini fark et.',
+        'Omuzlarını yavaşça aşağı bırak. Çenen ve alnın gevşesin.',
+        'Nefesi yavaşça ver. Bir kez daha tekrarla ve geri dön.'
+      ]
+    },
+    {
+      t: '5-4-3-2-1 topraklanma', len: '2 dakika', d: 'Kaygı ya da dağınıklık anında dikkati şimdiye getirir.',
+      steps: [
+        'Etrafında 5 şey gör. Her birinin adını sessizce söyle.',
+        'Dokunabildiğin 4 şeyi hisset: kumaş, masa, ayak tabanın.',
+        'Duyabildiğin 3 ses dinle. Uzak olanlardan başla.',
+        'Burnundan gelen 2 kokuyu fark et.',
+        'Ağzında 1 tat ya da bir yudum su hisset.'
+      ]
+    },
+    {
+      t: 'Beden taraması', len: '3 dakika', d: 'Dikkatini bedenine yavaşça gezdir, gerginliği fark et.',
+      steps: [
+        'Ayaklarını ve ayak bileklerini hisset. Hiçbir şeyi değiştirmeye çalışma.',
+        'Baldırlarına ve dizlerine geç. Gerginlik varsa yumuşamasına izin ver.',
+        'Karnını ve belini fark et. Her nefeste biraz gevşesin.',
+        'Omuzlarını, kollarını ve ellerini tara.',
+        'Yüzünü, çenesini ve gözlerini yumuşat. Birkaç nefes sonra bitir.'
+      ]
+    },
+    {
+      t: 'Ekrandan dönüş', len: '2 dakika', d: 'Ekranı bıraktıktan sonra zihnini şimdiye geri getir.', note: true,
+      steps: [
+        'Ekranı kapat ya da yüzünü pencereye çevir.',
+        'Gözlerini 20 saniye uzaktaki bir noktaya odakla.',
+        'Bir kez derin nefes al ve yavaşça ver.',
+        'Şimdi nasıl hissediyorsun? Bir cümleyle yaz.'
+      ]
+    }
+  ];
+  let exI = 0, stepI = 0;
+  const exList = $('#exList'), stepCard = $('#stepCard');
+
+  exercises.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.className = 'ex';
+    b.innerHTML = `<span class="len">${e.len}</span><h3>${e.t}</h3><p>${e.d}</p>`;
+    b.addEventListener('click', () => { exI = i; stepI = 0; renderEx(); });
+    exList.appendChild(b);
+  });
+
+  function renderEx(savedNotice = '') {
+    const e = exercises[exI], n = e.steps.length, last = stepI === n - 1;
+    $$('.ex').forEach((b, k) => b.classList.toggle('on', k === exI));
+    const note = e.note && last
+      ? `<textarea class="step-note" id="exNote" placeholder="Bir cümleyle yaz, tarayıcında saklanır.">${store.get('sakin-note', '')}</textarea>`
+      : '';
+    stepCard.innerHTML = `
+      <div>
+        <div class="step-no">${e.t} · adım ${stepI + 1} / ${n}</div>
+        <p class="step-text">${e.steps[stepI]}</p>
+        ${note}
+        <div class="save-feedback">${savedNotice}</div>
+      </div>
+      <div>
+        <div class="dots">${e.steps.map((_, k) => `<i class="${k <= stepI ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="step-ctrl">
+          <button class="btn ghost" id="prev" ${stepI === 0 ? 'disabled' : ''}>Geri</button>
+          <button class="btn primary" id="next">${last ? 'Bitti' : 'Sonraki'}</button>
+        </div>
+      </div>`;
+    $('#prev').addEventListener('click', () => { if (stepI > 0) { stepI--; renderEx(); } });
+    $('#next').addEventListener('click', () => {
+      if (last) {
+        const v = $('#exNote');
+        if (v) store.set('sakin-note', v.value);
+        stepI = 0;
+        renderEx('Tamamlandı ✓');
+        return;
+      }
+      stepI++;
+      renderEx();
+    });
+  }
+  renderEx();
+
+  /* ---------- Attention ---------- */
+  const dot = $('#focusDot'), fBtn = $('#focusBtn'), fReset = $('#focusReset'), fTime = $('#focusTime');
+  const focusModes = {
+    track: { secs: 60, eyebrow: 'Dikkat egzersizi · 1 dakika', title: 'Noktayı yavaşça takip et', desc: 'Mavi nokta süzülüyor. Gözün onu takip etsin. Dikkatin başka yere kayarsa, sessizce geri getir. Bu da egzersizin bir parçası.' },
+    deep15: { secs: 900, eyebrow: 'Dikkat egzersizi · 15 dakika', title: 'Derin odak seansı', desc: 'Sosyal medya sekmelerini kapat. Süre bitene kadar yalnızca tek bir konuya ya da kitaba odaklan.' },
+    deep25: { secs: 1500, eyebrow: 'Dikkat egzersizi · 25 dakika', title: 'Kesintisiz dikkat', desc: 'Zihnini tek bir görevde tut. Bu süre içinde bildirimlere veya mesajlara bakma.' }
+  };
+  let fMode = 'track', fRun = false, fRaf = 0, fIv = null, fTotal = 60, fLeft = 60, fStartTime = 0, fAccum = 0;
+  const fmt = s => `${pad(Math.floor(s / 60))}:${pad(Math.floor(s % 60))}`;
+
+  function setFocusMode(mode) {
+    stopFocus(false);
+    fMode = mode;
+    const cfg = focusModes[mode];
+    fTotal = cfg.secs;
+    fLeft = cfg.secs;
+    fAccum = 0;
+    $('#focusEyebrow').textContent = cfg.eyebrow;
+    $('#focusTitle').textContent = cfg.title;
+    $('#focusDesc').textContent = cfg.desc;
+    fTime.textContent = fmt(fLeft);
+    $('#focusStatus').textContent = '';
+    const isTrack = mode === 'track';
+    dot.hidden = !isTrack;
+    $('#focusCenter').hidden = !isTrack;
+    $('#deepRing').hidden = isTrack;
+    $$('#focusModes .chip').forEach(c => c.classList.toggle('sel', c.dataset.fmode === mode));
+    fBtn.textContent = 'Başlat';
+  }
+  $$('#focusModes .chip').forEach(c => c.addEventListener('click', () => setFocusMode(c.dataset.fmode)));
+
+  function frame(t) {
+    if (!fRun || fMode !== 'track') return;
+    const dt = (t - fStartTime) / 1000;
+    fStartTime = t;
+    fAccum += dt;
+    const x = 50 + 34 * Math.sin(t / 3100);
+    const y = 50 + 26 * Math.sin(t / 1900 + 1);
+    dot.style.left = x + '%';
+    dot.style.top = y + '%';
+    fLeft = Math.max(0, fTotal - fAccum);
+    fTime.textContent = fmt(Math.ceil(fLeft));
+    if (fLeft <= 0) { stopFocus(true); return; }
+    fRaf = requestAnimationFrame(frame);
+  }
+
+  function stopFocus(done) {
+    fRun = false;
+    cancelAnimationFrame(fRaf);
+    clearInterval(fIv);
+    if (done) {
+      fTime.textContent = '00:00';
+      fBtn.textContent = 'Tekrar başlat';
+      fBtn.classList.add('primary');
+      $('#focusStatus').textContent = 'Seans tamamlandı.';
+      playChime();
+    } else {
+      fBtn.textContent = fLeft < fTotal && fLeft > 0 ? 'Devam et' : 'Başlat';
+      fBtn.classList.add('primary');
+    }
+  }
+
+  fBtn.addEventListener('click', () => {
+    if (fRun) { stopFocus(false); return; }
+    if (fLeft <= 0) { fLeft = fTotal; fAccum = 0; }
+    fRun = true;
+    fBtn.textContent = 'Duraklat';
+    fBtn.classList.remove('primary');
+    $('#focusStatus').textContent = '';
+    if (fMode === 'track') {
+      fStartTime = performance.now();
+      fRaf = requestAnimationFrame(frame);
+    } else {
+      clearInterval(fIv);
+      fIv = setInterval(() => {
+        fLeft--;
+        fTime.textContent = fmt(fLeft);
+        if (fLeft <= 0) stopFocus(true);
+      }, 1000);
+    }
+  });
+  fReset.addEventListener('click', () => setFocusMode(fMode));
+  dot.style.left = '50%';
+  dot.style.top = '50%';
+
+  /* ---------- Kültürlenme ---------- */
+  const cultureItems = [
+    {
+      id: 'c1', cat: 'Sanat & Mimari', title: 'Mimar Sinan ve Süleymaniye’nin Akustik Sırrı', read: '2 dk okuma',
+      body: 'Mimar Sinan, 1557’de tamamladığı Süleymaniye Camii’nde sesin mekân içinde yankılanıp boğulmaması için kubbe ve kemerlerin içine ağızları boşluğa bakan yüzlerce boş testi yerleştirdi. Aynı zamanda kandillerden çıkan isin tek bir odada toplanmasını sağlayan hava akımı kanalları tasarlayarak hem havayı temiz tuttu hem de toplanan isten hat sanatında kullanılan mürekkep üretti.',
+      quote: '“Mekân yalnızca taş ve harç değildir; ışık, ses ve nefesin ortak dengesidir.”'
+    },
+    {
+      id: 'c2', cat: 'Felsefe', title: 'Stoacılıkta Dikkat: Kontrol Çemberi', read: '2 dk okuma',
+      body: 'Roma İmparatoru ve Stoacı filozof Marcus Aurelius, gece çadırında kendine yazdığı “Kendime Düşünceler” notlarında zihnin huzurunu tek bir ayrıma bağlar: Kontrol edebileceğimiz şeyler (düşüncelerimiz, tepkilerimiz, seçimlerimiz) ve kontrol edemeyeceğimiz şeyler (başkalarının sözleri, hava durumu, geçmiş). Dikkati kontrol edemediğimiz alanlardan çekip kendi eylemimize vermek zihinsel dağınıklığı azaltır.',
+      quote: '“Zihninin rengi, üzerinde en çok durduğun düşüncelerin rengidir.” — Marcus Aurelius'
+    },
+    {
+      id: 'c3', cat: 'Edebiyat', title: 'Italo Calvino ve “Görünmez Kentler”', read: '2 dk okuma',
+      body: 'İtalyan yazar Italo Calvino, 1972’de yayımladığı Görünmez Kentler’de gezgin Marco Polo ile Kubilay Han’ın hayalî sohbetleri üzerinden elli beş farklı kent betimler. Kitap aslında şehirlerden çok hafıza, arzu, zaman ve algı üzerine kuruludur. Her bölüm yalnızca bir iki sayfa sürer; bu yüzden hızlı tüketilen bir akış yerine sindirerek okumaya davet eder.',
+      quote: '“Cehennemin ortasında cehennem olmayanı aramak ve ona yer açmak gerekir.” — Italo Calvino'
+    },
+    {
+      id: 'c4', cat: 'Sanat & Mimari', title: 'Kaplumbağa Terbiyecisi’nin Sabır Alegorisi', read: '2 dk okuma',
+      body: 'Osman Hamdi Bey’in 1906 tarihli ünlü tablosu Kaplumbağa Terbiyecisi, ilk bakışta Bursa Yeşil Cami’nin üst katında kaplumbağaları eğiten bir dervişi gösterir. Ancak sanat tarihçilerine göre tablo, Osmanlı’daki yavaş ilerleyen yenileşme çabalarına ve bir sanatçının zorlu koşullarda sabırla sürdürdüğü emeğe ince bir göndermedir.',
+      quote: '“Gerçek değişim gürültüyle değil, uzun soluklu bir sabırla gelir.”'
+    },
+    {
+      id: 'c5', cat: 'Müzik & Bilim', title: 'Bach’ın Goldberg Varyasyonları ve Uykusuzluk', read: '2 dk okuma',
+      body: 'Anlatıya göre Johann Sebastian Bach, 1741’de uykusuzluk çeken bir kontun gecelerini yatıştırmak için klavsen sanatçısı Johann Gottlieb Goldberg’e 30 bölümlük bir varyasyon dizisi besteledi. Eser aynı sakin arya ile başlar ve otuz farklı karaktere büründükten sonra yine en baştaki sade aryaya geri döner.',
+      quote: '“Müzik, zihnin matematikle kurduğu en sessiz sohbettir.”'
+    },
+    {
+      id: 'c6', cat: 'Edebiyat', title: 'Yunus Emre’de Az Sözle Derinlik', read: '2 dk okuma',
+      body: '13. yüzyıl Anadolu tasavvuf edebiyatının öncüsü Yunus Emre, süslü ve ağır bir dil yerine günlük konuşma Türkçesiyle insanın iç dünyasını anlattı. Şiirlerinde kibir, acelecilik ve dışsal gürültüden sıyrılıp “kendini bilme” çağrısı öne çıkar. Bugünün hızlı dijital akışında Yunus’un bir dörtlüğü üzerinde birkaç dakika durmak bile zihni yavaşlatır.',
+      quote: '“İlim ilim bilmektir, ilim kendin bilmektir.” — Yunus Emre'
+    }
+  ];
+
+  const kCats = ['Tümü', ...new Set(cultureItems.map(c => c.cat))];
+  let kCat = 'Tümü', kIdx = 0;
+  let readCulture = store.get('sakin-culture-read', {});
+  let cultureNotes = store.get('sakin-culture-notes', {});
+
+  const kCatWrap = $('#kulturCats');
+  kCats.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (cat === kCat ? ' sel' : '');
+    b.textContent = cat;
+    b.addEventListener('click', () => {
+      kCat = cat; kIdx = 0;
+      $$('#kulturCats .chip').forEach(x => x.classList.toggle('sel', x.textContent === cat));
+      renderCulture();
+    });
+    kCatWrap.appendChild(b);
+  });
+
+  function getFilteredCulture() {
+    return kCat === 'Tümü' ? cultureItems : cultureItems.filter(c => c.cat === kCat);
+  }
+
+  function renderCulture() {
+    const list = getFilteredCulture();
+    if (kIdx >= list.length) kIdx = 0;
+    const item = list[kIdx];
+    const isRead = !!readCulture[item.id];
+    $('#kulturTag').textContent = item.cat;
+    $('#kulturMeta').textContent = `${item.read} · ${kIdx + 1} / ${list.length}`;
+    $('#kulturTitle').textContent = item.title;
+    $('#kulturBody').textContent = item.body;
+    $('#kulturQuote').textContent = item.quote;
+    $('#kulturNote').value = cultureNotes[item.id] || '';
+    $('#kulturSaveMsg').textContent = '';
+    const btn = $('#kulturReadBtn');
+    btn.textContent = isRead ? 'Okundu ✓' : 'Okudum';
+    btn.classList.toggle('primary', !isRead);
+  }
+
+  $('#kulturNote').addEventListener('input', e => {
+    const item = getFilteredCulture()[kIdx];
+    cultureNotes[item.id] = e.target.value;
+    store.set('sakin-culture-notes', cultureNotes);
+    $('#kulturSaveMsg').textContent = 'Notun kaydedildi.';
+  });
+  $('#kulturPrev').addEventListener('click', () => {
+    const list = getFilteredCulture();
+    kIdx = (kIdx - 1 + list.length) % list.length;
+    renderCulture();
+  });
+  $('#kulturNext').addEventListener('click', () => {
+    const list = getFilteredCulture();
+    kIdx = (kIdx + 1) % list.length;
+    renderCulture();
+  });
+  $('#kulturReadBtn').addEventListener('click', () => {
+    const item = getFilteredCulture()[kIdx];
+    readCulture[item.id] = !readCulture[item.id];
+    store.set('sakin-culture-read', readCulture);
+    renderCulture();
+  });
+  renderCulture();
+
+  /* ---------- Screen break + sound ---------- */
+  const durs = [5, 10, 20, 45];
+  let tMin = 5, tLeft = 300, tRun = false, tIv = null;
+  const dWrap = $('#durs');
+
+  durs.forEach(m => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (m === tMin ? ' sel' : '');
+    b.textContent = m + ' dakika';
+    b.addEventListener('click', () => {
+      if (tRun) return;
+      tMin = m; tLeft = m * 60;
+      $$('#durs .chip').forEach(x => x.classList.toggle('sel', x === b));
+      drawT();
+    });
+    dWrap.appendChild(b);
+  });
+
+  function drawT() { $('#timer').textContent = `${pad(Math.floor(tLeft / 60))}:${pad(tLeft % 60)}`; }
+  $('#tStart').addEventListener('click', () => {
+    if (tRun) {
+      tRun = false; clearInterval(tIv);
+      $('#tStart').textContent = 'Devam et';
+      $('#timerMsg').textContent = 'Duraklatıldı.';
+      return;
+    }
+    if (tLeft <= 0) tLeft = tMin * 60;
+    tRun = true; $('#tStart').textContent = 'Duraklat';
+    $('#timerMsg').textContent = 'Ekranı bir kenara bırak, nefes al.';
+    tIv = setInterval(() => {
+      tLeft--; drawT();
+      if (tLeft <= 0) {
+        clearInterval(tIv); tRun = false;
+        $('#timerMsg').textContent = 'Süren doldu. Şimdi nasıl hissediyorsun?';
+        $('#tStart').textContent = 'Yeniden başlat';
+        playChime();
+      }
+    }, 1000);
+  });
+  $('#tReset').addEventListener('click', () => {
+    tRun = false; clearInterval(tIv); tLeft = tMin * 60; drawT();
+    $('#tStart').textContent = 'Başlat';
+    $('#timerMsg').textContent = 'Başlamak için seç.';
+  });
+  drawT();
+
+  const urgeMessages = [
+    'Bu istek sadece geçici bir dalga. 3 derin nefes al; 30 saniye içinde kendiliğinden azalacaktır.',
+    'Telefona uzanmadan önce kendine sor: “Şu an gerçekten bir şey mi arıyorum, yoksa sadece sıkıldım mı?”',
+    'Kaydırmak yerine Kültürlenme sekmesinden 2 dakikalık tek bir okuma açmayı dene.',
+    'Kalk, bir bardak su iç ve pencereden gökyüzüne bak. Dürtü geçtiğinde geri dön.'
+  ];
+  let uIdx = 0;
+  $('#urgeBtn').addEventListener('click', () => {
+    const box = $('#urgeBox');
+    box.hidden = false;
+    box.textContent = urgeMessages[uIdx % urgeMessages.length];
+    uIdx++;
+  });
+
+  const niyet = $('#niyet');
+  niyet.value = store.get('sakin-niyet-' + todayIso, '');
+  niyet.addEventListener('input', () => store.set('sakin-niyet-' + todayIso, niyet.value));
+
+  /* ---------- Web Audio ---------- */
+  const channels = [
+    { id: 'rain', name: 'Yağmur', sub: 'Hafif ve sürekli', hex: '#a7c3dd', vol: 45 },
+    { id: 'wind', name: 'Rüzgâr', sub: 'Yumuşak esinti', hex: '#a9cbbd', vol: 35 },
+    { id: 'waves', name: 'Dalgalar', sub: 'Yavaş bir ritim', hex: '#c4bbe3', vol: 35 },
+    { id: 'drone', name: 'Derin Ton', sub: 'Meditatif sıcak frekans', hex: '#e4d3b9', vol: 25 }
+  ];
+  let ctx = null;
+  const nodes = {};
+
+  function ensureAudio() {
+    if (ctx) {
+      if (ctx.state === 'suspended') ctx.resume();
+      return;
+    }
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const len = ctx.sampleRate * 4;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+    const src = () => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(); return s; };
+
+    const rf = ctx.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 1400; rf.Q.value = 0.4;
+    src().connect(rf);
+
+    const wf = ctx.createBiquadFilter(); wf.type = 'lowpass'; wf.frequency.value = 500;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.08; const lg = ctx.createGain(); lg.gain.value = 300;
+    lfo.connect(lg); lg.connect(wf.frequency); lfo.start();
+    src().connect(wf);
+
+    const wvf = ctx.createBiquadFilter(); wvf.type = 'lowpass'; wvf.frequency.value = 800;
+    const swell = ctx.createGain(); swell.gain.value = 0.5;
+    const sl = ctx.createOscillator(); sl.frequency.value = 0.12; const sg = ctx.createGain(); sg.gain.value = 0.45;
+    sl.connect(sg); sg.connect(swell.gain); sl.start();
+    src().connect(wvf); wvf.connect(swell);
+
+    const droneMix = ctx.createGain(); droneMix.gain.value = 0.14;
+    [136.1, 204.15].forEach(freq => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(droneMix);
+      osc.start();
+    });
+
+    const outs = { rain: rf, wind: wf, waves: swell, drone: droneMix };
+    channels.forEach(c => {
+      const g = ctx.createGain(); g.gain.value = 0;
+      outs[c.id].connect(g); g.connect(ctx.destination);
+      nodes[c.id] = { g, on: false, vol: c.vol / 100 };
+    });
+  }
+
+  function playChime() {
+    try {
+      ensureAudio();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(528, ctx.currentTime);
+      g.gain.setValueAtTime(0.001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.4);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 2.5);
+    } catch (e) {}
+  }
+
+  function applyGain(id) {
+    const n = nodes[id];
+    n.g.gain.setTargetAtTime(n.on ? n.vol * 0.3 : 0, ctx.currentTime, 0.4);
+  }
+
+  function updateMix() {
+    const act = channels.filter(c => nodes[c.id] && nodes[c.id].on).length;
+    $('#mixInfo').textContent = act ? act + ' ses açık' : 'Hiçbir ses açık değil';
+  }
+
+  const chWrap = $('#channels');
+  channels.forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'ch';
+    el.style.setProperty('--c', c.hex);
+    el.innerHTML = `
+      <div><div class="name">${c.name}</div><div class="sub">${c.sub}</div></div>
+      <button class="toggle" aria-label="${c.name} aç veya kapat"></button>
+      <input type="range" min="0" max="100" value="${c.vol}" aria-label="${c.name} ses düzeyi">`;
+    const tog = el.querySelector('.toggle'), range = el.querySelector('input');
+    const setV = () => range.style.setProperty('--v', range.value + '%');
+    setV();
+    tog.addEventListener('click', () => {
+      ensureAudio();
+      const n = nodes[c.id]; n.on = !n.on;
+      tog.classList.toggle('on', n.on);
+      applyGain(c.id); updateMix();
+    });
+    range.addEventListener('input', () => {
+      setV();
+      if (nodes[c.id]) { nodes[c.id].vol = range.value / 100; applyGain(c.id); }
+    });
+    chWrap.appendChild(el);
+  });
+
+  /* ---------- Habits ---------- */
+  const defaultHabits = [
+    { id: 'screen', t: 'Telefonsuz 1 saat', d: 'Uyanınca ya da çalışırken uzak tut' },
+    { id: 'culture', t: 'Kültür okuması', d: 'En az 10 dakika kitap, sanat veya makale' },
+    { id: 'breath', t: 'Nefes molası', d: 'Bir tur nefes egzersizi' },
+    { id: 'walk', t: 'Kısa yürüyüş', d: '5 dakika, mümkünse dışarıda' },
+    { id: 'water', t: 'Su iç', d: 'Gün içinde en az bir bardak' },
+    { id: 'sleep', t: 'Ekransız uyku', d: 'Yatmadan bir saat önce' }
+  ];
+  let customHabits = store.get('sakin-custom-habits', []);
+  const DAYS = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
+  const monday = new Date(now); monday.setHours(0, 0, 0, 0);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const weekDates = DAYS.map((_, i) => { const d = new Date(monday); d.setDate(monday.getDate() + i); return d; });
+  const data = store.get('sakin-habits-v2', {});
+  const isDone = (hid, d) => !!(data[hid] && data[hid][d]);
+
+  function renderHabits() {
+    const wrap = $('#habits'); wrap.innerHTML = '';
+    const allHabits = [...defaultHabits, ...customHabits];
+    allHabits.forEach(hb => {
+      const row = document.createElement('div');
+      row.className = 'hab';
+      const delBtn = hb.custom ? `<button class="hab-del" data-del="${hb.id}" title="Kaldır">Sil</button>` : '';
+      row.innerHTML = `<div><div class="hab-name">${hb.t} ${delBtn}</div><div class="hab-desc">${hb.d}</div></div><div class="days"></div>`;
+      const days = row.querySelector('.days');
+      weekDates.forEach((d, i) => {
+        const key = iso(d);
+        const b = document.createElement('button');
+        const done = isDone(hb.id, key);
+        b.className = 'day' + (done ? ' done' : '') + (key === todayIso ? ' today' : '');
+        b.disabled = key > todayIso;
+        b.setAttribute('aria-pressed', done);
+        b.setAttribute('aria-label', `${hb.t}, ${DAYS[i]} ${d.getDate()}`);
+        b.innerHTML = `${DAYS[i]}<b>${d.getDate()}</b>`;
+        b.addEventListener('click', () => {
+          data[hb.id] = data[hb.id] || {};
+          if (data[hb.id][key]) delete data[hb.id][key]; else data[hb.id][key] = true;
+          store.set('sakin-habits-v2', data);
+          renderHabits();
+        });
+        days.appendChild(b);
+      });
+      const delEl = row.querySelector('[data-del]');
+      if (delEl) {
+        delEl.addEventListener('click', () => {
+          customHabits = customHabits.filter(x => x.id !== hb.id);
+          store.set('sakin-custom-habits', customHabits);
+          renderHabits();
+        });
+      }
+      wrap.appendChild(row);
+    });
+    const doneToday = allHabits.filter(hb => isDone(hb.id, todayIso)).length;
+    $('#habitProgress').textContent = `Bugün ${doneToday} / ${allHabits.length} tamamlandı`;
+  }
+
+  $('#habitForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('#habitInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    customHabits.push({ id: 'c_' + Date.now(), t: val, d: 'Kişisel rutin', custom: true });
+    store.set('sakin-custom-habits', customHabits);
+    inp.value = '';
+    renderHabits();
+  });
+
+  /* ---------- Start ---------- */
+  const start = (location.hash || '#home').slice(1);
+  show(['home', 'nefes', 'farkindalik', 'dikkat', 'kultur', 'ekran', 'alisk'].includes(start) ? start : 'home');
+})();
+  </script>
+</body>
+</html>
